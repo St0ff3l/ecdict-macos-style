@@ -1,0 +1,5 @@
+/objects/
+/ECDICT.xml
+*.zip
+*.dictionary/
+.DS_Store

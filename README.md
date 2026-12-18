@@ -1,0 +1,33 @@
+# ECDICT for macOS Dictionary
+
+在 macOS「词典」和系统查词弹窗中使用 [ECDICT 简明英汉增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28)。这个非官方项目提供格式转换和排版源码，词库需从上游单独下载。
+
+## 显示效果
+
+- 单词和音标同行，音标与词性用灰色显示，中文释义缩进。
+- 将常见的 `n.`、`a.`、`vt.` 等缩写展开为英文词性，保留专业领域标签。
+- 系统查词弹窗使用紧凑布局，隐藏识别出的考试和词频标记。
+- 只使用词库提供的音标和释义。遇到不认识的行格式时保留原文。
+
+## 构建和安装
+
+需要 macOS、Python 3、系统自带的 xsltproc 和 Apple Dictionary Development Kit。可从 [Apple Developer Downloads](https://developer.apple.com/download/all/) 获取包含该工具的 Additional Tools for Xcode。将下方的 KIT 改为本机工具目录。
+
+在仓库根目录运行。构建脚本会重建 `objects/`，请先移走其中需要保留的文件。完整构建需要数 GB 临时空间。
+
+```sh
+KIT="/path/to/Dictionary Development Kit"
+curl -fL https://github.com/skywind3000/ECDICT/releases/download/1.0.28/ecdict-stardict-28.zip -o ecdict-stardict-28.zip
+python3 convert.py ecdict-stardict-28.zip > ECDICT.xml &&
+  bash "$KIT/bin/build_dict.sh" -s 0 ECDICT ECDICT.xml DefaultStyle.css Info.plist
+```
+
+退出「词典」，在 Finder 中按 ⇧⌘G 前往 `~/Library/Dictionaries/`，将 `objects/ECDICT.dictionary` 复制进去。已有同名词典时请先将旧版移到其他目录备份。重新打开「词典」，在设置中勾选 ECDICT。
+
+确认查词正常后，可删除仓库中的 XML、下载包和构建目录。安装后的词典可离线使用。
+
+## 调整与测试
+
+`OtherResources/Entry.xsl` 在显示时识别音标、词性和释义，`DefaultStyle.css` 控制字体、颜色和间距。对本项目生成的词典，修改样式后只需替换已安装包 Contents 下的同名文件，重新打开词典。系统查词弹窗可能仍缓存旧样式。
+
+运行 `python3 test.py > /dev/null` 检查合成样例的转换、字符转义和排版。测试不需要下载词库。转换器仅针对上述版本的纯文本 StarDict 包，Apple 构建工具可能跳过过长的索引键。

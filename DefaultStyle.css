@@ -1,0 +1,15 @@
+body { font: 12pt/1.4 ui-serif, serif; color: CanvasText; font-feature-settings: "halt"; }
+h1 { display:inline; font-size:1.32em; font-weight:600; margin:0; }
+.ipa { margin-left:.25em; }
+.ipa,.pos,.domain,.rank,.meta { color:color-mix(in srgb, CanvasText 52%, transparent); }
+.pos,.domain,.rank,.meta { font-family:system-ui; }
+.pos { display:block; font-size:.9em; font-weight:500; margin:.75em 0 .2em .2em; }
+.sense { font-size:.92em; margin:.18em 0 0 1em; }
+.domain { font-size:.9em; }
+.rank,.meta { font-size:.8em; }
+.rank { margin:.5em 0 0 1.15em; }
+html.apple_client-panel body { margin:0; padding:0 1em; }
+html.apple_client-panel h1 { font-size:1.05em; }
+html.apple_client-panel .pos { display:inline; margin:0 0 0 .4em; }
+html.apple_client-panel .rank,html.apple_client-panel .meta { display:none; }
+html:not(.apple_client-panel) body { margin:0 1em; }
