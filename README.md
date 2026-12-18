@@ -1,6 +1,14 @@
 # ECDICT for macOS Dictionary
 
-在 macOS「词典」和系统查词弹窗中使用 [ECDICT 简明英汉增强版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28)。这个非官方项目提供格式转换和排版源码，词库需从上游单独下载。
+将 ECDICT 简明英汉增强版转换为 macOS「词典」可用的格式，支持系统查词弹窗。
+
+## 词库下载与来源
+
+**[下载增强版词库 · StarDict ZIP（约 70 MB）](https://github.com/skywind3000/ECDICT/releases/download/1.0.28/ecdict-stardict-28.zip)**
+
+词库由 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT) 发布，取自 [1.0.28 版](https://github.com/skywind3000/ECDICT/releases/tag/1.0.28) 的带音标纯文本包，共 3,402,564 条记录。可查阅上游的[选词来源](https://github.com/skywind3000/ECDICT/wiki/选词)和[项目许可证](https://github.com/skywind3000/ECDICT/blob/master/LICENSE)。
+
+本仓库只提供转换工具和排版源码。ZIP 是构建输入，不能直接拖入 macOS「词典」。下方命令会自动下载并校验文件。若已手动下载，请把 `ecdict-stardict-28.zip` 放在仓库根目录，跳过 `curl` 那一行。
 
 ## 显示效果
 
@@ -18,6 +26,7 @@
 ```sh
 KIT="/path/to/Dictionary Development Kit"
 curl -fL https://github.com/skywind3000/ECDICT/releases/download/1.0.28/ecdict-stardict-28.zip -o ecdict-stardict-28.zip
+echo 'c707d0f3ded6ec79b96466da4a1574e074703da5af9c120fbad97f9cb08c6f2c  ecdict-stardict-28.zip' | shasum -a 256 -c - &&
 python3 convert.py ecdict-stardict-28.zip > ECDICT.xml &&
   bash "$KIT/bin/build_dict.sh" -s 0 ECDICT ECDICT.xml DefaultStyle.css Info.plist
 ```
